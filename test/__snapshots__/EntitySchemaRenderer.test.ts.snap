@@ -1,0 +1,189 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EntitySchemaRenderer renders @ChildEntity with discriminator value 1`] = `
+"import { ChildEntity, Column } from 'typeorm'
+
+@ChildEntity("article")
+export class Article {
+  @Column({ type: "text" })
+  body!: string;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders a materialized view with @ViewEntity/@ViewColumn 1`] = `
+"import { ViewColumn, ViewEntity } from 'typeorm'
+
+@ViewEntity({ expression: "SELECT \\"u\\".\\"id\\" AS \\"userId\\", COUNT(\\"p\\".\\"id\\") AS \\"postsCount\\"\\nFROM \\"users\\" \\"u\\" LEFT JOIN \\"posts\\" \\"p\\" ON \\"p\\".\\"author_id\\" = \\"u\\".\\"id\\"\\nGROUP BY \\"u\\".\\"id\\"", materialized: true })
+export class UserStats {
+  @ViewColumn()
+  userId!: number;
+
+  @ViewColumn()
+  postsCount!: number;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders a simple entity 1`] = `
+"import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+
+@Entity({ name: "users" })
+export class User {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column({ length: 255, unique: true })
+  email!: string;
+
+  @Column({ nullable: true })
+  name!: string | null;
+
+  @CreateDateColumn({ type: "timestamp" })
+  readonly createdAt!: Date;
+
+  @UpdateDateColumn({ type: "timestamp" })
+  readonly updatedAt!: Date;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders a value-object schema as a comment block 1`] = `
+"import { Column } from 'typeorm'
+
+// This schema represents a Value Object and may not have a corresponding table. 
+// It can be used as an embedded entity or for other purposes.
+export class Address {
+  @Column()
+  street!: string;
+
+  @Column()
+  city!: string;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders class-level indices/uniques/checks/exclusions 1`] = `
+"import { Check, Column, Entity, Exclusion, Index, PrimaryGeneratedColumn, Unique } from 'typeorm'
+
+@Entity({ name: "orders" })
+@Index("idx_orders_status", ["status"], {  })
+@Index("idx_orders_code_unique", ["code"], { unique: true })
+@Unique("uq_orders_code", ["code"])
+@Check("chk_orders_total_positive", "\\"total\\" >= 0")
+@Exclusion("excl_orders_code_status", "USING gist (\\"code\\" WITH =, \\"status\\" WITH <>)")
+export class Order {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column()
+  code!: string;
+
+  @Column()
+  status!: string;
+
+  @Column({ type: "decimal", precision: 12, scale: 2 })
+  total!: string | number;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders embeddeds with prefix and array 1`] = `
+"import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm'
+
+@Entity({ name: "customers" })
+export class Customer {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column(() => Address, { prefix: "addr_" })
+  address: Address;
+
+  @Column(() => Address, { array: true })
+  altAddresses: Address[];
+}"
+`;
+
+exports[`EntitySchemaRenderer renders enum column as a TS union type 1`] = `
+"import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm'
+
+@Entity({ name: "tickets" })
+export class Ticket {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column({ type: "enum", enum: ["low", "medium", "high"], default: "medium" })
+  priority!: "low" | "medium" | "high";
+}"
+`;
+
+exports[`EntitySchemaRenderer renders one-to-many with typed inverse-side lambda 1`] = `
+"import { Entity, OneToMany, PrimaryGeneratedColumn, Relation } from 'typeorm'
+import { Post } from './Post';
+
+@Entity({ name: "users" })
+export class User {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @OneToMany(() => Post, (post: Post) => post.author, { cascade: ["insert"] })
+  posts?: Relation<Post[]>;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders relations (many-to-one, many-to-many, one-to-one) 1`] = `
+"import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToOne, PrimaryGeneratedColumn, Relation } from 'typeorm'
+import { Cover } from './Cover';
+import { Tag } from './Tag';
+import { User } from './User';
+
+@Entity({ name: "posts" })
+export class Post {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column()
+  title!: string;
+
+  @ManyToOne(() => User, (user: User) => user.posts, { eager: true, onDelete: "CASCADE", nullable: false })
+  @JoinColumn({ name: "author_id" })
+  author!: Relation<User>;
+
+  @ManyToMany(() => Tag, { cascade: true })
+  @JoinTable({ name: "posts_tags" })
+  tags?: Relation<Tag[]>;
+
+  @OneToOne(() => Cover, { nullable: true })
+  @JoinColumn()
+  cover?: Relation<Cover | null>;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders single-table inheritance parent 1`] = `
+"import { Column, Entity, PrimaryGeneratedColumn, TableInheritance } from 'typeorm'
+
+@Entity({ name: "contents" })
+@TableInheritance({ pattern: "STI", column: { name: "kind", type: "varchar" } })
+export class Content {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column()
+  kind!: string;
+}"
+`;
+
+exports[`EntitySchemaRenderer renders tree entities with TreeParent/TreeChildren 1`] = `
+"import { Column, Entity, PrimaryGeneratedColumn, Relation, Tree, TreeChildren, TreeParent } from 'typeorm'
+
+@Entity({ name: "categories" })
+@Tree("closure-table", {})
+export class Category {
+  @PrimaryGeneratedColumn("increment")
+  readonly id!: number;
+
+  @Column()
+  name!: string;
+
+  @TreeParent({ onDelete: "CASCADE" })
+  parent?: Relation<Category>;
+
+  @TreeChildren({ cascade: true })
+  children?: Relation<Category[]>;
+}"
+`;

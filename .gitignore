@@ -1,0 +1,43 @@
+node_modules/
+dist/
+coverage/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editors
+.idea/
+.vscode/
+*.swp
+
+# os
+.DS_Store
+Thumbs.db
+
+# env
+.env
+.env.*
+!.env.example
+
+# misc
+*.tgz
+.eslintcache
+
+# ai agents
+.claude/
+.cursor/
+.aider*
+.continue/
+.codeium/
+.cline/
+.roo/
+.windsurf/
+.copilot/
+.codecompanion/
+.cody/
+.tabnine/
+.github/copilot/
+

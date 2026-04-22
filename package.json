@@ -1,0 +1,73 @@
+{
+    "name": "typeorm-entity-schema-renderer",
+    "version": "0.1.0",
+    "description": "Render a TypeORM EntitySchema back to a fully-decorated TypeScript entity class source",
+    "author": {
+        "name": "Igor Golovanov",
+        "url": "https://github.com/igorgolovanov"
+    },
+    "homepage": "https://github.com/igorgolovanov/typeorm-entity-schema-renderer#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/igorgolovanov/typeorm-entity-schema-renderer.git"
+    },
+    "bugs": {
+        "url": "https://github.com/igorgolovanov/typeorm-entity-schema-renderer/issues"
+    },
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": false,
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "lint": "prettier --check \"lib/**/*.ts\" \"test/**/*.ts\"",
+        "format": "prettier --write \"lib/**/*.ts\" \"test/**/*.ts\"",
+        "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    },
+    "peerDependencies": {
+        "typeorm": ">=0.3.0"
+    },
+    "peerDependenciesMeta": {
+        "typeorm": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/jest": "^29.5.12",
+        "@types/node": "^20.11.0",
+        "jest": "^29.7.0",
+        "prettier": "^3.2.0",
+        "ts-jest": "^29.1.2",
+        "tsup": "^8.0.0",
+        "typescript": "^5.3.0",
+        "typeorm": "^0.3.20"
+    },
+    "keywords": [
+        "typeorm",
+        "entity",
+        "schema",
+        "codegen",
+        "printer",
+        "renderer",
+        "decorator"
+    ],
+    "license": "MIT"
+}
