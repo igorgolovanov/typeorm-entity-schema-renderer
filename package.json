@@ -1,6 +1,6 @@
 {
     "name": "typeorm-entity-schema-renderer",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Render a TypeORM EntitySchema back to a fully-decorated TypeScript entity class source",
     "author": {
         "name": "Igor Golovanov",
