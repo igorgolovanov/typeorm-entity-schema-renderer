@@ -475,9 +475,7 @@ export class EntitySchemaRenderer {
                 const ctor = col.enum.constructor
                 const ref =
                     extractRefName(col.enum) ??
-                    (ctor && ctor.name && ctor.name !== "Object"
-                        ? ctor.name
-                        : undefined)
+                    (ctor && ctor.name && ctor.name !== "Object" ? ctor.name : undefined)
                 if (ref) return ref
                 const values = Object.values(col.enum as Record<string, unknown>)
                 return (
