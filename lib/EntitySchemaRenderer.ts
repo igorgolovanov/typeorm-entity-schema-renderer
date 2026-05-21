@@ -28,10 +28,7 @@ export class EntitySchemaRenderer {
     }
 
     render(schema: unknown): string {
-        if (
-            schema == null ||
-            (typeof schema !== "object" && typeof schema !== "function")
-        ) {
+        if (schema == null || (typeof schema !== "object" && typeof schema !== "function")) {
             throw new TypeError(
                 `EntitySchemaRenderer.render() expects an EntitySchema or options object, got ${typeof schema}`,
             )
@@ -193,9 +190,7 @@ export class EntitySchemaRenderer {
         const out: string[] = []
         if (opts.tree) {
             this.addUse(ctx, "Tree")
-            out.push(
-                `@Tree(${q(opts.tree?.type)}, ${printObjectLiteral(opts?.tree?.options)})`,
-            )
+            out.push(`@Tree(${q(opts.tree?.type)}, ${printObjectLiteral(opts?.tree?.options)})`)
         }
         if (opts.treeOptions) {
             out.push(`// treeOptions: ${printObjectLiteral(opts.treeOptions)}`)
@@ -387,7 +382,9 @@ export class EntitySchemaRenderer {
     }
 
     private detectTsKind(tsTypeStr: string): TsKind | null {
-        const s = String(tsTypeStr).replace(/\s*\|\s*null\b/g, "").trim()
+        const s = String(tsTypeStr)
+            .replace(/\s*\|\s*null\b/g, "")
+            .trim()
         if (s === "string") return "string"
         if (s === "boolean") return "boolean"
         if (s === "Date") return "date"
@@ -470,9 +467,7 @@ export class EntitySchemaRenderer {
             if (Array.isArray(col.enum)) {
                 return (
                     col.enum
-                        .map((v: unknown) =>
-                            typeof v === "string" ? q(v) : JSON.stringify(v),
-                        )
+                        .map((v: unknown) => (typeof v === "string" ? q(v) : JSON.stringify(v)))
                         .join(" | ") || "string"
                 )
             }
@@ -611,9 +606,7 @@ export class EntitySchemaRenderer {
                     lines.push(
                         INDENT +
                             `@JoinColumns(${
-                                r.joinColumns.length > 0
-                                    ? printObjectLiteral(r.joinColumns)
-                                    : ""
+                                r.joinColumns.length > 0 ? printObjectLiteral(r.joinColumns) : ""
                             })`,
                     )
                 } else if (r.joinColumn) {
@@ -705,8 +698,7 @@ export class EntitySchemaRenderer {
         nullable: boolean,
     ): string {
         const rel = String(t).toLowerCase()
-        const isMany =
-            rel === "one-to-many" || rel === "many-to-many" || rel === "tree-children"
+        const isMany = rel === "one-to-many" || rel === "many-to-many" || rel === "tree-children"
 
         const base = isMany ? `${targetName}[]` : targetName
         const inner = !isMany && nullable ? `${base} | null` : base

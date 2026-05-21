@@ -31,7 +31,7 @@ describe("naming utils", () => {
     test("extractRefName from arrow fn returning identifier", () => {
         const f = () => "Post" as unknown as never
         // A real-world pattern: () => SomeClass
-        const ref = extractRefName(() => (class Foo {} as unknown))
+        const ref = extractRefName(() => class Foo {} as unknown)
         expect(typeof ref === "string" || ref === undefined).toBe(true)
         expect(f).toBeDefined()
     })
@@ -85,7 +85,10 @@ describe("refs utils", () => {
         const opts = {
             name: "Post",
             columns: {
-                priority: { type: "enum", enum: Object.assign(Object.create({ constructor: { name: "Priority" } })) },
+                priority: {
+                    type: "enum",
+                    enum: Object.assign(Object.create({ constructor: { name: "Priority" } })),
+                },
             },
             relations: {
                 author: { type: "many-to-one", target: "User" },

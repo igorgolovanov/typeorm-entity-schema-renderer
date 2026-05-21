@@ -99,9 +99,7 @@ export function buildExternalImports(
         if (!resolved) return
         const path = typeof resolved === "string" ? resolved : (resolved as ResolvedImport).path
         const importName =
-            typeof resolved === "string"
-                ? name
-                : (resolved as ResolvedImport).name || name
+            typeof resolved === "string" ? name : (resolved as ResolvedImport).name || name
         if (!byPath.has(path)) byPath.set(path, new Set())
         byPath.get(path)!.add(importName)
     }

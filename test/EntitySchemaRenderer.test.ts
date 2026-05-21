@@ -77,7 +77,7 @@ describe("EntitySchemaRenderer", () => {
         expect(out).toContain("from '#relation/Tag'")
     })
 
-    it("passes kind \"entity\" for base class references", () => {
+    it('passes kind "entity" for base class references', () => {
         const calls: Array<{ name: string; kind: string }> = []
         const r = new EntitySchemaRenderer({
             importResolver: (name, { kind }) => {
