@@ -12,7 +12,7 @@ import {
 } from "./constants"
 import { EntityOptions, ImportResolver, RenderContext, RendererOptions } from "./types"
 import { printObjectLiteral, q } from "./utils/literal"
-import { getTargetName, lowerFirst, toPascal } from "./utils/naming"
+import { extractRefName, getTargetName, lowerFirst, toPascal } from "./utils/naming"
 import { buildExternalImports, defaultImportResolver } from "./utils/refs"
 
 interface ColumnDecorator {
@@ -472,10 +472,12 @@ export class EntitySchemaRenderer {
                 )
             }
             if (typeof col.enum === "object") {
+                const ctor = col.enum.constructor
                 const ref =
-                    (col.enum.constructor && col.enum.constructor.name !== "Object"
-                        ? col.enum.constructor.name
-                        : null) || null
+                    extractRefName(col.enum) ??
+                    (ctor && ctor.name && ctor.name !== "Object"
+                        ? ctor.name
+                        : undefined)
                 if (ref) return ref
                 const values = Object.values(col.enum as Record<string, unknown>)
                 return (

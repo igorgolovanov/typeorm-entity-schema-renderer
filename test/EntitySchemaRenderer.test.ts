@@ -109,4 +109,55 @@ describe("EntitySchemaRenderer", () => {
         expect(out).toContain('@PrimaryGeneratedColumn("increment")')
         expect(out).toContain("value!: string;")
     })
+
+    describe("tsTypeFromColumn — object-form enum", () => {
+        const renderEnum = (col: unknown) =>
+            renderer.render({
+                name: "Foo",
+                tableName: "foo",
+                columns: {
+                    id: { type: Number, primary: true, generated: "increment" },
+                    state: col,
+                },
+            })
+
+        it("uses .name when col.enum is { name }", () => {
+            const out = renderEnum({
+                type: "enum",
+                enum: { name: "LockReason" },
+                enumName: "lock_reason",
+            })
+            expect(out).toMatch(/state!: LockReason/)
+            expect(out).toMatch(/enum: LockReason/)
+            expect(out).not.toMatch(/state!: 'LockReason'/)
+        })
+
+        it("still works with dynamically-named class instance", () => {
+            const C = { LockReason: class {} }.LockReason
+            const out = renderEnum({
+                type: "enum",
+                enum: new C(),
+                enumName: "lock_reason",
+            })
+            expect(out).toMatch(/state!: LockReason/)
+        })
+
+        it("falls back to a value union for an anonymous enum-like object", () => {
+            const out = renderEnum({
+                type: "enum",
+                enum: { OFF_TOPIC: "OFF_TOPIC", DUPLICATE: "DUPLICATE" },
+                enumName: "lock_reason",
+            })
+            expect(out).toMatch(/state!: "OFF_TOPIC" \| "DUPLICATE"/)
+        })
+
+        it("falls back to literal union when enum is an array", () => {
+            const out = renderEnum({
+                type: "enum",
+                enum: ["A", "B"],
+                enumName: "x",
+            })
+            expect(out).toMatch(/state!: "A" \| "B"/)
+        })
+    })
 })
